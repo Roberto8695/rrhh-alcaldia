@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es-BO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ingreso — RR.HH. y Planillas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="login-body">
+  <main class="login">
+    <div class="login-cab">
+      <span class="marca-logo grande" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </span>
+      <p class="login-inst" id="inst"></p>
+      <h1>Sistema Integral de RR.HH. y Planillas</h1>
+      <p class="sub">Prototipo de demostración · datos ficticios</p>
+    </div>
+    <form class="login-form" id="form" autocomplete="off">
+      <div class="campo">
+        <label for="usuario">Usuario</label>
+        <input id="usuario" type="text" value="demo" readonly>
+      </div>
+      <fieldset class="roles">
+        <legend>Ingresar como</legend>
+        <label class="rol-op"><input type="radio" name="rol" value="admin" checked><span><strong>Administrador RR.HH.</strong><small>Acceso total al sistema</small></span></label>
+        <label class="rol-op"><input type="radio" name="rol" value="jefe"><span><strong>Jefe de Unidad</strong><small>Su personal; aprueba permisos de su unidad</small></span></label>
+        <label class="rol-op"><input type="radio" name="rol" value="funcionario"><span><strong>Funcionario</strong><small>Su ficha, marcaciones, solicitudes y boleta</small></span></label>
+        <label class="rol-op"><input type="radio" name="rol" value="contabilidad"><span><strong>Contabilidad</strong><small>Planillas: lectura y visto bueno</small></span></label>
+      </fieldset>
+      <button type="submit" class="btn btn-primario ancho">Ingresar al sistema</button>
+      <p class="nota">Acceso simulado: no se requiere contraseña.</p>
+    </form>
+  </main>
+  <script src="js/data.js"></script>
+  <script>
+    document.getElementById('inst').textContent = INSTITUCION.nombre;
+    document.getElementById('form').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var rol = document.querySelector('input[name=rol]:checked').value;
+      try { localStorage.setItem('rrhh_rol', rol); } catch (e) { /* se usa el parámetro de URL */ }
+      location.href = 'app.html?rol=' + rol + '#/dashboard';
+    });
+  </script>
+</body>
+</html>
